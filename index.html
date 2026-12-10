@@ -7,50 +7,71 @@
   <meta name="theme-color" content="#fff4ee">
   <title>Para ti ❤</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
-  <header>
+  <section class="pantalla" id="intro" tabindex="-1">
     <p class="corazon" aria-hidden="true">❤</p>
     <h1 id="nombre"></h1>
-    <p>Hice esto para ti.</p>
-  </header>
+    <div id="frases"></div>
+    <a id="continuar" class="boton aparece" href="#juntos">Continuar</a>
+  </section>
 
-  <section>
+  <section class="pantalla" id="juntos" tabindex="-1" hidden>
     <h2>Llevamos juntos</h2>
     <div id="contador" class="reloj"></div>
+    <a class="boton" href="#menu">Seguir</a>
   </section>
 
-  <section>
-    <button id="tequiero" type="button">Te quiero</button>
-    <p id="aviso" role="status"></p>
-    <audio id="audio" preload="auto"></audio>
+  <section class="pantalla" id="menu" tabindex="-1" hidden>
+    <h2>Para ti</h2>
+    <nav>
+      <a class="opcion" href="#nosotros">📸 Nosotros</a>
+      <a class="opcion" href="#abrelo">💌 Ábrelo cuando…</a>
+      <a class="opcion" href="#audio-te-quiero">🎧 Te quiero</a>
+      <a class="boton" href="#cumpleanos">🎂 Carta de cumpleaños<small id="candado"></small></a>
+    </nav>
   </section>
 
-  <section>
+  <section class="pantalla" id="nosotros" tabindex="-1" hidden>
+    <a class="volver" href="#menu">← Volver</a>
     <h2>Nosotros</h2>
     <div id="galeria"></div>
+    <a class="volver" href="#menu">← Volver</a>
   </section>
 
-  <section>
+  <section class="pantalla" id="abrelo" tabindex="-1" hidden>
+    <a class="volver" href="#menu">← Volver</a>
     <h2>Ábrelo cuando…</h2>
     <div id="cartas"></div>
   </section>
 
-  <section>
+  <section class="pantalla" id="audio-te-quiero" tabindex="-1" hidden>
+    <a class="volver" href="#menu">← Volver</a>
+    <h2>Tengo algo que decirte</h2>
+    <button id="tequiero" class="boton" type="button">Te quiero</button>
+    <p id="aviso" role="status"></p>
+    <audio id="audio" preload="auto"></audio>
+  </section>
+
+  <section class="pantalla" id="cumpleanos" tabindex="-1" hidden>
+    <a class="volver" href="#menu">← Volver</a>
     <h2>Tu carta de cumpleaños</h2>
     <div id="espera">
       <p>🔒 Se abre en</p>
       <div id="regresiva" class="reloj"></div>
     </div>
-    <details id="cumple" class="sobre" hidden>
-      <summary>🎂 Toca para abrirla</summary>
-      <p id="carta"></p>
-    </details>
+    <div id="cumple" hidden>
+      <button id="sobre-cumple" type="button" aria-label="Abrir la carta">
+        <span class="hoja"></span><span class="bolsa"></span><span class="solapa"></span><span class="sello">❤</span>
+      </button>
+      <p id="toca">Toca el sobre</p>
+      <article id="carta" tabindex="-1" hidden></article>
+    </div>
   </section>
 </main>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

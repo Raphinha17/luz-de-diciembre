@@ -6,6 +6,9 @@ const CONFIG = {
   desbloqueo: "2026-12-11T00:00:00",  // cuándo se abre la carta de cumpleaños
   audio: "assets/audio.mp3",
 
+  // Frases de la primera pantalla; aparecen una a una
+  intro: ["Hice algo para ti…", "Pero antes…"],
+
   fotos: [
     { src: "assets/fotos/01.jpg", frase: "Mi lugar favorito: junto a tu mejilla." },
     { src: "assets/fotos/02.jpg", frase: "Tu voz y mi guitarra, juntas." },
@@ -41,10 +44,11 @@ Te amo con toda mi alma, hoy y todos los días.
 
 Feliz cumpleaños, mi amor.`,
 
+  // "Ábrelo cuando…": agrega las que quieras
   cartas: [
-    { cuando: "me extrañes", texto: "Cierra los ojos: te estoy abrazando muy fuerte. Pronto de verdad." },
-    { cuando: "estés triste", texto: "Esto también va a pasar, y yo voy a estar contigo mientras pasa." },
-    { cuando: "no puedas dormir", texto: "Respira despacio y piensa en nuestro próximo viaje." },
-    { cuando: "dudes de ti", texto: "Eres capaz de mucho más de lo que crees. Yo lo he visto." },
+    { titulo: "me extrañes", texto: "Cierra los ojos: te estoy abrazando muy fuerte. Pronto de verdad." },
+    { titulo: "estés triste", texto: "Esto también va a pasar, y yo voy a estar contigo mientras pasa." },
+    { titulo: "no puedas dormir", texto: "Respira despacio y piensa en nuestro próximo viaje." },
+    { titulo: "dudes de ti", texto: "Eres capaz de mucho más de lo que crees. Yo lo he visto." },
   ],
 };
