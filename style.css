@@ -7,6 +7,7 @@
 [hidden] { display: none !important; }
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--fondo);
   color: var(--tinta);
   font: 1.05rem/1.6 Georgia, "Times New Roman", serif;
@@ -43,7 +44,7 @@ main { max-width: 30rem; margin: auto; padding: 1rem 1.2rem 4rem; }
   min-height: calc(100vh - 5rem); min-height: calc(100svh - 5rem);
   animation: entrar .6s ease;
 }
-.pantalla:focus, #carta:focus { outline: none; }
+.pantalla:focus, #carta-texto:focus { outline: none; }
 .pantalla h2, .pantalla p { margin: 0; }
 @keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
 .aparece { animation: aparece 1.2s ease both; }
@@ -55,11 +56,11 @@ h1 {
   background: linear-gradient(100deg, #b02e57, #c4527a 40%, #7d4bb0);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.corazon { font-size: 3.5rem; color: var(--rosa); margin: 0; animation: latido 1.6s infinite; }
+.corazon { width: fit-content; margin-inline: auto !important; font-size: 3.5rem; color: var(--rosa); margin: 0; animation: latido 1.6s infinite; }
 @keyframes latido { 15% { transform: scale(1.2); } 30% { transform: scale(1); } }
 
 .reloj { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
-.reloj div, .sobre, figure, .opcion, .volver, #carta {
+.reloj div, .sobre, figure, .opcion, .volver, #carta-texto, #dia, .tarjeta .cara, .tarjeta .reverso {
   background: var(--vidrio);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
@@ -140,9 +141,34 @@ figcaption { margin-top: .8rem; font-style: italic; }
 .abriendo .sello { opacity: 0; transition: opacity .3s; }
 @keyframes solapa { 50% { z-index: 3; } 51%, to { z-index: 0; } to { transform: rotateX(180deg); } }
 @keyframes hoja { to { transform: translateY(-55%); } }
-#carta { padding: 1.6rem 1.3rem; text-align: left; white-space: pre-line; overflow-wrap: anywhere; animation: entrar .8s ease; }
+#carta-texto { padding: 1.6rem 1.3rem; text-align: left; white-space: pre-line; overflow-wrap: anywhere; animation: entrar .8s ease; }
+
+#dia { font-style: italic; font-size: 1.15rem; padding: 1rem 1.2rem; margin: 0; }
+#saludo { font-size: 1.25rem; margin: 0; }
+#saludo-frase { font-style: italic; margin: 0; }
+.ayuda { font-size: .9rem; opacity: .8; margin: 0; }
+#noche-texto { font-size: 1.3rem; font-style: italic; }
+
+/* Razones: tarjetas que se voltean */
+#razones-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.tarjeta {
+  display: block; width: 100%; min-height: 9.5rem; padding: 0; border: 0; border-radius: 1.2rem;
+  background: none; box-shadow: none; font: inherit; color: inherit; cursor: pointer; perspective: 800px;
+}
+.tarjeta .interior { position: relative; display: block; width: 100%; min-height: 9.5rem; transform-style: preserve-3d; transition: transform .6s ease; }
+.tarjeta.volteada .interior { transform: rotateY(180deg); }
+.tarjeta .cara, .tarjeta .reverso {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: .6rem;
+  border-radius: 1.2rem; background: var(--vidrio); border: 1px solid #ffffffb3; box-shadow: var(--sombra);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+}
+.tarjeta .cara b { font-size: 2rem; font-weight: normal; color: var(--rosa); }
+.tarjeta .reverso { transform: rotateY(180deg); font-size: .8rem; line-height: 1.35; overflow: hidden; }
+.tarjeta:focus-visible { outline: 3px solid #b02e5799; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
+  .tarjeta .interior { transition: none; }
   *, *::before, *::after { animation: none !important; }
   .petalos { display: none; }
 }

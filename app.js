@@ -20,8 +20,20 @@ function crear(tag, texto, padre) {
 }
 
 $("nombre").textContent = CONFIG.nombre;
-$("carta").textContent = CONFIG.carta;
+$("carta-texto").textContent = CONFIG.carta;
 $("audio").src = CONFIG.audio;
+$("noche-texto").textContent = CONFIG.noche;
+
+// Saludo según la hora del celular: noche de 21:00 a 05:59
+const hora = new Date().getHours();
+const esNoche = hora >= 21 || hora < 6;
+$("saludo").textContent = esNoche ? "Buenas noches." : "¡Buenos días, mi amor!";
+$("saludo-frase").textContent = esNoche ? CONFIG.noche : "";
+
+// Una razón distinta cada día: el índice cambia con la fecha local
+const d = new Date();
+const dia = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+$("dia").textContent = CONFIG.razones[dia % CONFIG.razones.length];
 
 CONFIG.intro.forEach((frase, i) => {
   const p = crear("p", frase, $("frases"));
@@ -30,30 +42,6 @@ CONFIG.intro.forEach((frase, i) => {
 });
 $("continuar").style.animationDelay = `${0.6 + CONFIG.intro.length * 2}s`;
 
-// Una pantalla por #hash: así también funciona el botón "atrás" del celular
-function mostrar() {
-  const pantallas = [...document.querySelectorAll(".pantalla")];
-  const actual = pantallas.find((p) => `#${p.id}` === location.hash) || pantallas[0];
-  for (const p of pantallas) p.hidden = p !== actual;
-  if (actual.id !== "audio-te-quiero") $("audio").pause();
-  scrollTo(0, 0);
-  actual.focus({ preventScroll: true });
-}
-addEventListener("hashchange", mostrar);
-mostrar();
-
-const quieto = matchMedia("(prefers-reduced-motion: reduce)");
-
-$("sobre-cumple").addEventListener("click", () => {
-  $("sobre-cumple").classList.add("abriendo");
-  $("sobre-cumple").disabled = true;
-  setTimeout(() => {
-    $("sobre-cumple").hidden = $("toca").hidden = true;
-    $("carta").hidden = false;
-    $("carta").focus({ preventScroll: true });
-  }, quieto.matches ? 0 : 1600);
-});
-
 for (const { src, frase } of CONFIG.fotos) {
   const fig = crear("figure", "", $("galeria"));
   Object.assign(crear("img", "", fig), { src, alt: frase, loading: "lazy" });
@@ -61,11 +49,42 @@ for (const { src, frase } of CONFIG.fotos) {
 }
 
 for (const { titulo, texto } of CONFIG.cartas) {
-  const d = crear("details", "", $("cartas"));
-  d.className = "sobre";
-  crear("summary", titulo, d);
-  crear("p", texto, d);
+  const det = crear("details", "", $("cartas"));
+  det.className = "sobre";
+  crear("summary", titulo, det);
+  crear("p", texto, det);
 }
+
+CONFIG.razones.forEach((texto, i) => {
+  const b = crear("button", "", $("razones-lista"));
+  b.className = "tarjeta";
+  b.type = "button";
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<span class="interior"><span class="cara"><b>${i + 1}</b></span><span class="reverso"></span></span>`;
+  b.querySelector(".reverso").textContent = texto;
+  b.addEventListener("click", () => {
+    const on = b.classList.toggle("volteada");
+    b.setAttribute("aria-pressed", String(on));
+  });
+});
+
+// Una pantalla por #hash: así también funciona el botón "atrás" del celular.
+// Los nombres viejos siguen funcionando.
+const ALIAS = { abrelo: "abrelo-cuando", "audio-te-quiero": "te-quiero", cumpleanos: "carta" };
+function mostrar() {
+  const pedida = location.hash.slice(1);
+  const id = ALIAS[pedida] || pedida;
+  const pantallas = [...document.querySelectorAll(".pantalla")];
+  const actual = pantallas.find((p) => p.id === id) || pantallas[0];
+  for (const p of pantallas) p.hidden = p !== actual;
+  if (actual.id !== "te-quiero") $("audio").pause();
+  scrollTo(0, 0);
+  actual.focus({ preventScroll: true });
+}
+addEventListener("hashchange", mostrar);
+mostrar();
+
+const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 
 $("tequiero").addEventListener("click", () => {
   if (!quieto.matches) {
@@ -75,6 +94,16 @@ $("tequiero").addEventListener("click", () => {
   audio.currentTime = 0;
   $("aviso").textContent = "";
   audio.play().catch(() => { $("aviso").textContent = "No se pudo reproducir el audio 🥺"; });
+});
+
+$("sobre-cumple").addEventListener("click", () => {
+  $("sobre-cumple").classList.add("abriendo");
+  $("sobre-cumple").disabled = true;
+  setTimeout(() => {
+    $("sobre-cumple").hidden = $("toca").hidden = true;
+    $("carta-texto").hidden = false;
+    $("carta-texto").focus({ preventScroll: true });
+  }, quieto.matches ? 0 : 1600);
 });
 
 const petalos = crear("div", "", document.body);
@@ -97,10 +126,12 @@ function tic() {
   if (abierta) {
     $("candado").textContent = "Ya puedes abrirla ✨";
   } else {
-    const [d, h, m, seg] = partes(falta + 999); // redondea arriba: no muestra 0 antes de abrir
-    $("candado").textContent = `🔒 en ${d}d ${h}h ${m}m ${seg}s`;
+    const [dd, hh, mm, ss] = partes(falta + 999); // redondea arriba: no muestra 0 antes de abrir
+    $("candado").textContent = `🔒 en ${dd}d ${hh}h ${mm}m ${ss}s`;
     pintar($("regresiva"), falta + 999);
   }
 }
 tic();
 setInterval(tic, 1000);
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

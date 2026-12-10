@@ -4,16 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#fff4ee">
+  <meta name="theme-color" content="#b02e57">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Para ti">
   <title>Para ti ❤</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
   <section class="pantalla" id="intro" tabindex="-1">
     <p class="corazon" aria-hidden="true">❤</p>
     <h1 id="nombre"></h1>
+    <p id="saludo" class="aparece"></p>
+    <p id="saludo-frase" class="aparece"></p>
     <div id="frases"></div>
     <a id="continuar" class="boton aparece" href="#juntos">Continuar</a>
   </section>
@@ -26,11 +32,13 @@
 
   <section class="pantalla" id="menu" tabindex="-1" hidden>
     <h2>Para ti</h2>
+    <p id="dia"></p>
     <nav>
       <a class="opcion" href="#nosotros">📸 Nosotros</a>
-      <a class="opcion" href="#abrelo">💌 Ábrelo cuando…</a>
-      <a class="opcion" href="#audio-te-quiero">🎧 Te amo</a>
-      <a class="boton" href="#cumpleanos">🎂 Carta de cumpleaños<small id="candado"></small></a>
+      <a class="opcion" href="#abrelo-cuando">💌 Ábrelo cuando…</a>
+      <a class="opcion" href="#razones">💗 Razones por las que te amo</a>
+      <a class="opcion" href="#te-quiero">🎧 Te amo</a>
+      <a class="boton" href="#carta">🎂 Carta de cumpleaños<small id="candado"></small></a>
     </nav>
   </section>
 
@@ -41,13 +49,26 @@
     <a class="volver" href="#menu">← Volver</a>
   </section>
 
-  <section class="pantalla" id="abrelo" tabindex="-1" hidden>
+  <section class="pantalla" id="abrelo-cuando" tabindex="-1" hidden>
     <a class="volver" href="#menu">← Volver</a>
     <h2>Ábrelo cuando…</h2>
     <div id="cartas"></div>
   </section>
 
-  <section class="pantalla" id="audio-te-quiero" tabindex="-1" hidden>
+  <section class="pantalla" id="razones" tabindex="-1" hidden>
+    <a class="volver" href="#menu">← Volver</a>
+    <h2>Razones por las que te amo</h2>
+    <p class="ayuda">Toca una tarjeta para voltearla</p>
+    <div id="razones-lista"></div>
+  </section>
+
+  <section class="pantalla" id="noche" tabindex="-1" hidden>
+    <a class="volver" href="#menu">← Volver</a>
+    <h2>Para antes de dormir</h2>
+    <p id="noche-texto"></p>
+  </section>
+
+  <section class="pantalla" id="te-quiero" tabindex="-1" hidden>
     <a class="volver" href="#menu">← Volver</a>
     <h2>Tengo algo que decirte</h2>
     <button id="tequiero" class="boton" type="button">Te amo</button>
@@ -55,7 +76,7 @@
     <audio id="audio" preload="auto"></audio>
   </section>
 
-  <section class="pantalla" id="cumpleanos" tabindex="-1" hidden>
+  <section class="pantalla" id="carta" tabindex="-1" hidden>
     <a class="volver" href="#menu">← Volver</a>
     <h2>Tu carta de cumpleaños</h2>
     <div id="espera">
@@ -67,11 +88,11 @@
         <span class="hoja"></span><span class="bolsa"></span><span class="solapa"></span><span class="sello">❤</span>
       </button>
       <p id="toca">Toca el sobre</p>
-      <article id="carta" tabindex="-1" hidden></article>
+      <article id="carta-texto" tabindex="-1" hidden></article>
     </div>
   </section>
 </main>
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

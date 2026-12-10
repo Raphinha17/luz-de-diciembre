@@ -9,6 +9,9 @@ const CONFIG = {
   // Frases de la primera pantalla; aparecen una a una
   intro: ["Hice algo para ti…", "Pero antes…"],
 
+  // Frase para las 21:00–05:59 (saludo y pantalla "noche")
+  noche: "Buenas noches, mi amor. Descansa, que aquí sigo pensando en ti.",
+
   fotos: [
     { src: "assets/fotos/01.jpg", frase: "Mi lugar favorito: junto a tu mejilla." },
     { src: "assets/fotos/02.jpg", frase: "Tu voz y mi guitarra, juntas." },
@@ -43,6 +46,40 @@ Este año te deseo lo mejor: que al terminar la prepa salgas adelante con todas 
 Te amo con toda mi alma, hoy y todos los días.
 
 Feliz cumpleaños, mi amor.`,
+
+  // Una distinta cada día ("Frase de hoy") y las tarjetas de "Razones"
+  razones: [
+    "Porque eres amable y amorosa con todos, y por eso quien te conoce te quiere.",
+    "Porque a tu lado siento amor y confianza.",
+    "Porque subir cerros contigo, como el Agujerado, es de mis mejores recuerdos.",
+    "Porque la distancia no ha cambiado ni un poco lo que siento por ti.",
+    "Porque me das ganas de ser mejor persona cada día.",
+    "Porque compartes tu vida conmigo, y eso vale más que cualquier regalo.",
+    "Porque cocinas con cariño, y todo lo que haces con amor se nota.",
+    "Porque cada vez que nos vemos, el tiempo se me pasa demasiado rápido.",
+    "Porque contigo puedo ser yo mismo.",
+    "Porque me hace feliz verte lograr tus metas.",
+    "Porque en tus días buenos y en los difíciles, quiero estar a tu lado.",
+    "Porque pensar en ti me arregla el día.",
+    "Porque contigo todo se siente más ligero.",
+    "Porque tu forma de ser hace mejor a la gente que te rodea.",
+    "Porque confío en ti con todo mi corazón.",
+    "Porque aprendí que esperar vale la pena cuando es por ti.",
+    "Porque contigo hasta lo más sencillo se vuelve un buen plan.",
+    "Porque me haces sentir querido tal como soy.",
+    "Porque eres mi persona favorita para contarle todo.",
+    "Porque cada día que pasa, te quiero un poquito más.",
+    "Porque sé que vas a llegar muy lejos, y quiero verlo de cerca.",
+    "Porque contigo el futuro me emociona.",
+    "Porque tu cariño se siente aunque estemos lejos.",
+    "Porque cuando estoy cansado, pensar en ti me da fuerzas.",
+    "Porque me enseñaste lo bonito que es querer de verdad.",
+    "Porque contigo aprendo a ser más paciente.",
+    "Porque quiero celebrar contigo cada logro, grande o pequeño.",
+    "Porque contigo cualquier cerro se siente más fácil de subir.",
+    "Porque tu forma de querer es sincera, y eso no se encuentra todos los días.",
+    "Porque simplemente te amo con toda mi alma.",
+  ],
 
   // "Ábrelo cuando…": agrega las que quieras
   cartas: [
