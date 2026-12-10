@@ -37,11 +37,22 @@ for (const { cuando, texto } of CONFIG.cartas) {
 }
 
 $("tequiero").addEventListener("click", () => {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $("tequiero").animate({ scale: [1, 1.08, 1, 1.05, 1] }, { duration: 800, iterations: 2 });
+  }
   const audio = $("audio");
   audio.currentTime = 0;
   $("aviso").textContent = "";
   audio.play().catch(() => { $("aviso").textContent = "No se pudo reproducir el audio 🥺"; });
 });
+
+const petalos = crear("div", "", document.body);
+petalos.className = "petalos";
+petalos.setAttribute("aria-hidden", "true");
+for (let i = 0; i < 10; i++) {
+  crear("span", i % 3 ? "" : "♥", petalos).style.cssText =
+    `left:${i * 10 + 3}%;animation-duration:${16 + (i * 7) % 11}s;animation-delay:-${(i * 13) % 19}s`;
+}
 
 const preview = new URLSearchParams(location.search).get("preview") === "1";
 
