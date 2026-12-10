@@ -63,7 +63,7 @@ for (const { src, frase } of CONFIG.fotos) {
 for (const { titulo, texto } of CONFIG.cartas) {
   const d = crear("details", "", $("cartas"));
   d.className = "sobre";
-  crear("summary", `…${titulo}`, d);
+  crear("summary", titulo, d);
   crear("p", texto, d);
 }
 

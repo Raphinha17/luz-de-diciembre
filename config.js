@@ -46,9 +46,16 @@ Feliz cumpleaños, mi amor.`,
 
   // "Ábrelo cuando…": agrega las que quieras
   cartas: [
-    { titulo: "me extrañes", texto: "Cierra los ojos: te estoy abrazando muy fuerte. Pronto de verdad." },
-    { titulo: "estés triste", texto: "Esto también va a pasar, y yo voy a estar contigo mientras pasa." },
-    { titulo: "no puedas dormir", texto: "Respira despacio y piensa en nuestro próximo viaje." },
-    { titulo: "dudes de ti", texto: "Eres capaz de mucho más de lo que crees. Yo lo he visto." },
+    { titulo: "Ábrelo cuando me extrañes", texto: "Cierra los ojos y piensa en mí, porque yo hago lo mismo contigo. La distancia es solo un tramo del camino, y cada día de espera nos acerca a vernos. Te llevo conmigo a todas partes, mi amor." },
+    { titulo: "Ábrelo cuando tengas un mal día", texto: "Respira. Los días malos pasan, y tú eres más fuerte de lo que crees. Aunque sea desde lejos, aquí estoy para escucharte. Mañana volverá a salir el sol, y yo seguiré orgulloso de ti." },
+    { titulo: "Ábrelo cuando falte poco para vernos", texto: "¡Ya casi! Estoy contando los días igual que tú. Cuando por fin nos veamos, quiero abrazarte fuerte y que el tiempo se detenga un ratito. Prepárate, porque voy con muchísimas ganas de verte." },
+    { titulo: "Ábrelo cuando dudes de lo increíble que eres", texto: "Eres amable, amorosa y capaz de todo lo que te propongas. Si alguna vez lo dudas, recuerda que yo veo en ti a una persona extraordinaria, y que no hay nadie como tú." },
+    { titulo: "Ábrelo cuando quieras reír", texto: "Ríete un poquito, aunque sea por obligación. Imagina que estoy ahí haciendo mi mejor cara de payaso para sacarte una sonrisa. Tu risa me alegra el día." },
+    { titulo: "Ábrelo cuando no puedas dormir", texto: "Deja el celular, cierra los ojos y respira profundo. Piensa en algo bonito, como nuestro próximo cerro juntos. Yo estoy pensando en ti. Descansa, mi amor, y que sueñes bonito." },
+    { titulo: "Ábrelo cuando estés estresada por la escuela", texto: "Has llegado hasta aquí con esfuerzo, y eso nadie te lo quita. Un paso a la vez, como en los cerros. Descansa un momento, toma agua y vuelve con calma. Confío en ti." },
+    { titulo: "Ábrelo cuando cumplas una meta", texto: "¡Felicidades, mi amor! Sabía que lo lograrías. Celebra, porque te lo ganaste. Hoy llegaste a otra cima, y yo estoy aquí aplaudiéndote muy fuerte." },
+    { titulo: "Ábrelo cuando te sientas sola", texto: "No estás sola, aunque estemos lejos. Estoy contigo en cada mensaje y en cada pensamiento. Quien te quiere de verdad, como yo, siempre va a estar de tu lado." },
+    { titulo: "Ábrelo cuando cocines algo rico", texto: "Sé que te encanta cocinar y que lo que preparas lo haces con cariño. Disfrútalo mucho, y algún día guárdame un plato. Me encantaría probarlo." },
+    { titulo: "Ábrelo cuando quieras saber cuánto te amo", texto: "Te amo con toda mi alma, y cada día más. Gracias por compartir tu vida conmigo. Si alguna vez lo dudas, vuelve a leer esto: eres un regalo en mi vida." },
   ],
 };
