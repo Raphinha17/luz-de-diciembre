@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fff4ee">
+  <title>Para ti ❤</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="corazon" aria-hidden="true">❤</p>
+    <h1 id="nombre"></h1>
+    <p>Hice esto para ti.</p>
+  </header>
+
+  <section>
+    <h2>Llevamos juntos</h2>
+    <div id="contador" class="reloj"></div>
+  </section>
+
+  <section>
+    <button id="tequiero" type="button">Te quiero</button>
+    <p id="aviso" role="status"></p>
+    <audio id="audio" preload="auto"></audio>
+  </section>
+
+  <section>
+    <h2>Nosotros</h2>
+    <div id="galeria"></div>
+  </section>
+
+  <section>
+    <h2>Ábrelo cuando…</h2>
+    <div id="cartas"></div>
+  </section>
+
+  <section>
+    <h2>Tu carta de cumpleaños</h2>
+    <div id="espera">
+      <p>🔒 Se abre en</p>
+      <div id="regresiva" class="reloj"></div>
+    </div>
+    <details id="cumple" class="sobre" hidden>
+      <summary>🎂 Toca para abrirla</summary>
+      <p id="carta"></p>
+    </details>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
