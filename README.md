@@ -7,7 +7,7 @@
 - Las mayúsculas cuentan: `Foto1.JPG` no es lo mismo que `foto1.jpg`.
 
 ## Probar
-Abre `index.html` en el navegador. Con `index.html?preview=1` se ve la carta antes de tiempo.
+Abre `index.html` en el navegador. Con `index.html?preview=1` se salta la pantalla de espera (antes de la hora de `desbloqueo` solo se ve esa pantalla).
 
 ## Publicar en GitHub Pages
 1. Crea un repositorio y sube todos estos archivos (incluido `.nojekyll`).
@@ -16,5 +16,5 @@ Abre `index.html` en el navegador. Con `index.html?preview=1` se ve la carta ant
 
 ## Privacidad
 La página es pública para quien tenga el enlace, y el repositorio también si es público.
-El candado de la carta es solo visual: su texto está en `config.js`.
+El bloqueo depende del reloj del celular y de JavaScript: no es seguridad. Los textos están en `config.js` y cualquiera con el enlace puede leerlos.
 No pongas nada que no quieras que otros puedan ver.

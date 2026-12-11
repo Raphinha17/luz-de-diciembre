@@ -8,7 +8,10 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     fetch(e.request)
       .then((r) => {
-        if (r.ok && r.status === 200) caches.open(CACHE).then((c) => c.put(e.request, r.clone()));
+        if (r.ok && r.status === 200) {
+          const copia = r.clone(); // antes de devolver r, que el navegador va a consumir
+          caches.open(CACHE).then((c) => c.put(e.request, copia));
+        }
         return r;
       })
       .catch(() => caches.match(e.request))

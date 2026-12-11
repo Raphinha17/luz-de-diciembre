@@ -3,7 +3,7 @@
 const CONFIG = {
   nombre: "Vanessa",
   inicio: "2024-07-01T00:00:00",      // desde cuándo son novios
-  desbloqueo: "2026-12-11T00:00:00",  // cuándo se abre la carta de cumpleaños
+  desbloqueo: "2026-12-11T22:00:00-06:00",  // hasta entonces solo se ve la pantalla de espera
   audio: "assets/audio.mp3",
 
   // Frases de la primera pantalla; aparecen una a una
@@ -30,22 +30,6 @@ const CONFIG = {
     { src: "assets/fotos/15.jpg", frase: "Combinados hasta en los abrazos." },
     { src: "assets/fotos/16.jpg", frase: "Tu sonrisa entre flores, mi favorita." },
   ],
-
-  carta: `Vanessa:
-
-Hoy cumples un año más y no puedo evitar sentirme agradecido de estar a tu lado. Desde el 1 de julio de 2024 han pasado más de 890 días, y en cada uno me has dado una razón más para quererte. Aunque la distancia nos deja pocas vacaciones juntos, cada vez que te veo siento que cada día de espera valió la pena.
-
-Gracias por compartir tu vida conmigo: tu tiempo, tus alegrías, tus días buenos y también los difíciles. Gracias por confiarme tu corazón, que es lo más valioso que alguien puede dar.
-
-Entre tantos recuerdos, uno de mis favoritos es cuando subimos cerros como el Agujerado: ir paso a paso y llegar juntos hasta arriba. Así quiero seguir, subiendo contigo cada cerro que venga, de tu mano.
-
-Admiro tu forma de ser. Eres amable y amorosa con todos, y por eso quien te conoce te quiere. A tu lado siento amor y confianza, y me haces querer ser mejor persona cada día.
-
-Este año te deseo lo mejor: que al terminar la prepa salgas adelante con todas tus metas y tus sueños. Sé que lo vas a lograr, y quiero estar ahí para celebrarlo contigo.
-
-Te amo con toda mi alma, hoy y todos los días.
-
-Feliz cumpleaños, mi amor.`,
 
   // Una distinta cada día ("Frase de hoy") y las tarjetas de "Razones"
   razones: [

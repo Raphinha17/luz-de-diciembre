@@ -11,10 +11,18 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<main>
+<main id="principal">
+  <section class="pantalla" id="bloqueo">
+    <p class="corazon" aria-hidden="true">❤</p>
+    <h2>Esta noche a las 10 pm ✨</h2>
+    <div id="regresiva" class="reloj"></div>
+  </section>
+</main>
+<!-- Todo lo demás vive aquí, sin renderizar, hasta que llegue la hora -->
+<template id="contenido">
   <section class="pantalla" id="intro" tabindex="-1">
     <p class="corazon" aria-hidden="true">❤</p>
     <h1 id="nombre"></h1>
@@ -38,7 +46,7 @@
       <a class="opcion" href="#abrelo-cuando">💌 Ábrelo cuando…</a>
       <a class="opcion" href="#razones">💗 Razones por las que te amo</a>
       <a class="opcion" href="#te-quiero">🎧 Te amo</a>
-      <a class="boton" href="#carta">🎂 Carta de cumpleaños<small id="candado"></small></a>
+      <a class="boton" href="#carta">🎂 Feliz cumpleaños</a>
     </nav>
   </section>
 
@@ -78,21 +86,11 @@
 
   <section class="pantalla" id="carta" tabindex="-1" hidden>
     <a class="volver" href="#menu">← Volver</a>
-    <h2>Tu carta de cumpleaños</h2>
-    <div id="espera">
-      <p>🔒 Se abre en</p>
-      <div id="regresiva" class="reloj"></div>
-    </div>
-    <div id="cumple" hidden>
-      <button id="sobre-cumple" type="button" aria-label="Abrir la carta">
-        <span class="hoja"></span><span class="bolsa"></span><span class="solapa"></span><span class="sello">❤</span>
-      </button>
-      <p id="toca">Toca el sobre</p>
-      <article id="carta-texto" tabindex="-1" hidden></article>
-    </div>
+    <canvas id="corazon" role="img" aria-label="Un corazón hecho con la frase Te amo"></canvas>
+    <p id="felicidades"></p>
   </section>
-</main>
-<script src="config.js?v=4"></script>
-<script src="app.js?v=4"></script>
+</template>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
